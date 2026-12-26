@@ -1,0 +1,1047 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.26in,vmargin=1.0in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Recognizing 2,356 spectra of flat four-tori},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Recognizing 2,356 spectra of flat four-tori\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.18}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\prog}[1]{\texttt{#1.py}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\row}[1]{\begin{smallmatrix}#1\end{smallmatrix}}
+\newcommand{\sg}{\sigma}
+\newcommand{\key}[1]{\textsf{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ds}{\displaystyle}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Recognizing 2,356 spectra of flat four-tori\par}
+\vspace{10pt}
+{\large bigjokker\par}
+\vspace{5pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+Two lists in a register of flat four-tori agree for their first 912
+positive eigenvalues. One of them still admits a continuum of real
+metrics after 24,344 entries. We determine the sharp uniform costs of
+identifying a list within this register, reducing its possible sources
+to finitely many, and recovering precisely the tori that realize it.
+We also determine what knowing the volume saves. The proof uses integer
+ellipsoids, an all-coefficients test for theta series and a calculation
+with one variable on each of 24 line segments. The data and exact
+programs accompany the proofs.
+\end{abstract}
+
+\section{The listening problem}
+
+Suppose a listener receives the beginning of a Laplace spectrum.
+They know it comes from a flat torus of dimension four. They can ask
+two different questions. Which familiar list begins this way? Which
+tori, familiar or otherwise, could have produced these numbers?
+
+We take the nonnegative Laplacian on functions, omit the zero eigenvalue
+and divide the rest by $4\pi^2$. For $\R^4/\Lambda$ the result is
+the ordered list of squared lengths of nonzero vectors of the
+frequency lattice $\Lambda^*$. In a basis with Gram matrix $G$ we
+therefore hear
+\[
+      G[v]=v^tGv,\qquad v\in\Z^4\setminus\{0\}.
+\]
+We count multiplicities. In particular $v$ and $-v$ give two entries.
+A listener who stops in the middle of a tie has only a lower bound
+for the multiplicity of that last value.
+
+Two Grams describe the same class when $G'=U^tGU$ with
+$U\in\GL_4(\Z)$. This is exactly torus isometry, since dualizing
+preserves isometry. The volume of the torus is $(\det G)^{-1/2}$.
+Throughout, a potential source of an observed list may have
+\emph{any real positive definite} Gram matrix.
+
+\op{Promises and answers} The numbers count positive entries heard,
+in the units of the given list.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Promise about the source and conclusion & Entries\\
+\midrule
+One of the 2,356 register lists, any unit: which list & 913\\
+Any real flat torus: finitely many classes; only the actual ones & 24,345;\ 24,371\\
+The same, with the volume given & 24,255;\ 24,345\\
+Any real flat torus, target not 4482: only the actual ones & at most 8,229\\
+Any real flat torus, the two families of the companion & 63 on open intervals\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pg
+\section{Four sharp recovery bounds}\label{bounds}
+
+Let $\mathcal R$ consist of the 2,356 lists specified on the next
+page. Given one of these lists, a rival matches at depth $k$ if its
+first $k$ positive entries, in the same units, agree term by term.
+
+\begin{thm}\label{main}
+The lists in $\mathcal R$ are pairwise distinct. Exactly $1,879$ have
+two isometry classes of sources each and the other $477$ have three
+each. For a specified target, the least depths that work
+uniformly over the register are as follows.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Required conclusion}&\text{No volume given}&
+                    \text{Correct volume given}\\
+\midrule
+\text{Finitely many rival classes}&24{,}345&24{,}255\\
+\text{Only the actual sources}&24{,}371&24{,}345\\
+\bottomrule
+\end{array}
+\]
+The same list, with first matrix ID $4482$, attains all four bounds.
+\end{thm}
+
+\begin{thm}\label{internal}
+With a promise that the complete list belongs to $\mathcal R$,
+the least uniform depth identifying it is $913$. This remains true
+if a single unknown positive multiplier is applied to every entry.
+\end{thm}
+
+The difference between these results is substantial. A listener can
+locate the correct list in the register long before the evidence
+rules out a different real metric. At depth $24{,}345$ without volume
+the difficult list still has seven possible classes. At depth
+$24{,}370$ it still has three. Only the next entry leaves the actual
+pair.
+
+\op{How the numbers relate} Theorem~\ref{internal} needs the promise
+that the complete list is in $\mathcal R$. Entry 912 does not separate
+components $3858$ and $4482$, even in the same units. Theorem~\ref{main}
+makes no promise about the source. Its four depths are sharp uniform
+bounds over the register. For each of the other $2{,}355$ lists the
+proof certifies at most $8{,}229$ entries (Section~\ref{receipt}).
+These are sufficient numbers from a stated procedure, not sharp values.
+Every depth counts the entries actually heard, so a final tie
+contributes only the copies heard. The companion paper~\cite{rays}
+asks the question of Theorem~\ref{main} at every parameter of two
+families. Components $3858$ and $4482$ are its members $P(891)$ and
+$P(8019)$. On that family 63 entries suffice exactly for
+$1/259<s<87$, far below these two members.
+
+\op{Reading routes} Sections~\ref{input}--\ref{ident} describe the
+data and prove Theorem~\ref{internal}. Sections~\ref{forms}--\ref{coeff}
+certify the complete equalities. The inverse argument starts in
+Section~\ref{greedy}. Readers interested in the sharp example can go
+directly to Section~\ref{last}. Section~\ref{commands} gives the
+checks, including a short route to all four sharp examples.
+
+\pg
+\section{What the register contains}\label{input}
+
+We use the ten successive data files of~\cite{census}, with the
+original names and bytes. Concatenate the arrays called
+\texttt{grams} in numerical file order, starting at ID zero. Read the
+first two numbers in each record of \texttt{edges} as vertex IDs.
+An edge proposes that the two matrices give the same list. A component
+is named by its least ID. These rules specify the input independently
+of any conclusion drawn in the earlier work.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity checked by \prog{inputs} & Count\\
+\midrule
+Integral symmetric positive definite Grams & 5,189\\
+Unordered edges, all distinct & 3,310\\
+Two-vertex components & 1,879\\
+Three-vertex components & 477\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every component is a complete graph. The arithmetic checks include
+$2(1{,}879)+3(477)=5{,}189$ and $1{,}879+3(477)=3{,}310$.
+For each component, put the list of its first vertex in $\mathcal R$.
+Our proofs check the proposed equalities and exclude additional
+sources independently of the history of the edges.
+
+\op{Scope} This is a statement about a specified collection of
+spectra. It gives no count of all examples up to a new determinant
+bound. The register contains previously studied examples, including
+the 909 named lists of~\cite{census}. There are also stronger
+specialized results on triples and whole families
+\cite{exact,triples,full}. Here a single calculation covers every
+component with arbitrary real rivals, and we ask exactly how far a
+listener has to go in the worst case. No earlier classification of
+an isospectral set is used as a premise.
+
+For background on flat tori, lattices, and theta series see~\cite{NRR}.
+The distinction between full and partial spectra matters throughout.
+An argument using the determinant inferred from a complete list would
+supply information unavailable to our first listener.
+
+\pg
+\section{A small example to follow by hand}\label{example}
+
+The first component contains
+\[
+ G=\m{4&0&0&1\\0&5&-2&0\\0&-2&7&0\\1&0&0&8},\qquad
+ G'=\m{4&1&2&0\\1&5&-1&-2\\2&-1&8&-1\\0&-2&-1&9}.
+\]
+Both have determinant $961$. Through squared length 8 each gives
+\[
+       4,\ 5,\ 7,\ 8,\ 8
+\]
+when we write just one entry per opposite pair. This little list
+already shows why a common spectrum can hide different geometry.
+
+The first two directions are unique up to sign. In $G$ they are
+perpendicular, while in $G'$ their absolute inner product is one.
+Hence these two lattices are different. One way to verify the short
+list directly is to use $x_i^2\le 8(G^{-1})_{ii}$ and the analogous
+bounds for $G'$, then substitute the integer possibilities.
+
+Conversely, if two shortest independent vectors have squared lengths
+4 and 5, the shorter of their sum and difference has squared length
+at most 9. It must be a new vector up to sign. Its squared length
+determines the absolute doubled product by subtraction from 9.
+All possible choices form a finite set as soon as the data reach
+9. The same idea works for later columns even if the unknown
+products start out real.
+
+For this component a complete verification of the infinite equality
+uses level 124 and coefficients through 32 in Section~\ref{forms}.
+For recovery, \texttt{census.py --group 0} uses squared lengths
+through 23. There are 44 opposite pairs there. The next positive
+entry certifies that no pair was omitted at the cutoff. Three
+surviving ordered bases give exactly the two classes above. These
+89 entries are a sufficient local check. Only the bounds stated in
+the theorems carry uniform optimality claims.
+
+\pg
+\section{Separating the lists}\label{ident}
+
+For each list, take one value from every opposite pair. This is
+equivalent to retaining entries $1,3,5,\ldots$ of the original list,
+even at repeated lengths. To compare two integer prefixes up to
+scale divide each by the gcd of its entries. Primitive positive
+integer tuples are proportional precisely when equal.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Individual entries heard & Distinct prefixes & Up to scale\\
+\midrule
+1&381&1\\
+3&1,312&1,037\\
+7&2,004&1,925\\
+15&2,225&2,213\\
+31&2,286&2,280\\
+63&2,329&2,326\\
+127&2,345&2,344\\
+255&2,352&2,352\\
+511&2,355&2,355\\
+911&2,355&2,355\\
+913&2,356&2,356\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The calculation in \prog{census} increases the ellipsoid until it
+contains enough pairs. It retains every tie before sorting and
+truncating. A list separated from all the others stays separated.
+At 456 pairs the sole unresolved comparison, even before any
+rescaling, is $3858$ against $4482$. Their next values are 898 and
+906 respectively. Thus they agree through 912 individual entries.
+The table proves Theorem~\ref{internal}.
+
+There is a reason for the very late split. Both examples have the
+same ternary section. Its first 456 pairs lie below 898. The first
+list then contributes its first vector outside that section. The
+second list continues with a vector inside it. The two Grams appear
+together in Section~\ref{last}.
+
+\pg
+\section{Certifying the infinite lists}\label{forms}
+
+Use a common factor $e$ for a whole component. Take $e=1$ if every
+Gram in the component has even diagonal and $e=2$ otherwise. Write
+$H=eG$. The series we compare is
+\[
+   \Theta_H(z)=\sum_{v\in\Z^4}q^{H[v]/2},\qquad q=e^{2\pi iz}.
+\]
+All exponents are integers. Equality here gives equality in the
+original units, since every exponent has the same conversion factor
+$2/e$ within the component.
+
+The level of $H$ is the least $n$ making $nH^{-1}$ integral with
+even diagonal. Use the lcm $N$ of the levels of all members.
+The Hecke--Schoeneberg theorem~\cite[\S3.2]{Zagier} gives
+holomorphic forms of weight two on $\Gamma_0(N)$. The discriminant
+is $\det H$ in rank four. We check it is common, so the quadratic
+characters agree even when the determinant is nonsquare.
+
+Put $I=N\prod_{p\mid N}(1+1/p)$. This is the index of the subgroup,
+by counting primitive bottom rows modulo $N$ up to unit multiples.
+A nonzero difference has order at infinity at most $I/6$.
+Indeed its square has trivial character and weight four. Multiply
+the weight-four translates over the cosets. The result is a nonzero
+holomorphic form of full level, weight $4I$, with order at least twice
+the original order. The full-level valence bound
+\cite[pp.~11--12]{Zagier} gives the claim.
+
+\begin{prop}\label{all}
+Within every component, the theta series are equal in all degrees.
+\end{prop}
+
+\begin{proof}
+The exact comparison on the next page includes every coefficient
+through $\lfloor I/6\rfloor$. The order of a nonzero difference
+would be strictly larger than the bound.
+\end{proof}
+
+\pg
+\section{A short inner loop for the coefficient check}\label{coeff}
+
+Write $H=\m{a&w^t\\w&J}$. With $x$ integral and $y\in\Z^3$,
+\[
+        aH[x,y]=(ax+w^ty)^2+y^t(aJ-ww^t)y.
+\]
+For a cutoff $M=\lfloor I/6\rfloor$ enumerate the ternary term
+$h\le 2aM$ using the integer recursion in Section~\ref{enum}.
+Take one sign per nonzero $y$ and include $y=0$. The allowed $x$
+satisfy $|ax+w^ty|\le\lfloor\sqrt{2aM-h}\rfloor$. At $y=0$ use
+$x\ge0$. Starting at the lower end, increment a table at position
+$H[x,y]/2$. Stepping to $x+1$ increases this position by
+$ax+w^ty+a/2$, whose own increment is $a$.
+
+The constant term is one. Double each other counter for the actual
+coefficient. Compare the arrays themselves. The short command on
+page~\pageref{commands} illustrates this on five components.
+The complete command is \texttt{python -I -B theta.py --all}.
+Here and below, Python integers provide exact unbounded arithmetic.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Full calculation & Result\\
+\midrule
+Components with $e=2$ &115\\
+Distinct common levels &977\\
+Largest common level &2,825,604\\
+Largest inclusive cutoff $M$ &1,119,744\\
+Array positions, including zero, over all Grams &633,345,443\\
+Nonzero opposite pairs counted over all Grams &3,641,912,343\\
+Unequal arrays within a component &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The largest level belongs to component $2975$, whose cutoff is
+$1{,}049{,}760$. The largest cutoff belongs to ten components with
+first IDs from $2131$ to $2310$, at five levels below $2{,}825{,}604$.
+
+As checks, the program enumerates short vectors independently of
+the inner loop through $\min(M,128)$ and verifies every counter
+there. For component $0$ the total excluding zero in each undoubled
+table is 80. For component $422$ the three totals are 536 each.
+Totals alone would not certify the identities.
+
+\pg
+\section{Why shortest directions give a basis}\label{greedy}
+
+Let $v_i$ be shortest outside the real span of $v_1,\ldots,v_{i-1}$.
+Put $d_i=\norm{v_i}^2$. The $d_i$ are nondecreasing. No particular
+tie rule is needed.
+
+\begin{lemma}\label{round}
+In rank at most four, the first $k$ vectors generate the lattice in
+their real span for $k\le3$. This also holds at $k=4$ if fewer than
+twelve opposite pairs attain the minimum.
+\end{lemma}
+
+\begin{proof}
+Suppose $k$ is the first failure. For a missing point in that span
+the last coefficient in the $v_i$ basis is nonintegral, by the previous
+stage. Write the fractional parts of its coefficients as $f_i$.
+Round each coefficient to the next higher integer with probability
+$f_i$ and to the lower one otherwise, independently. The error $E$
+is always a lattice vector outside the preceding span. Independence
+and zero means give
+\[
+        d_k\le \mathbb E\norm{E}^2
+          =\sum_{i=1}^k f_i(1-f_i)d_i\le k d_k/4 .
+\]
+Only $k=4$ is possible. All $f_i=1/2$ and all $d_i=d_4$.
+Every signed half-sum is then equally likely and has squared norm
+$d_4$. There are eight pairs of half-sums and the four pairs of
+basis directions, all distinct. This contradicts the hypothesis.
+\end{proof}
+
+The argument is deterministic. It averages at most sixteen explicitly
+specified errors. Its use here is twofold. It allows the exact removal
+of all lengths already accounted for, and guarantees that the final
+Gram is a basis Gram. A matrix of independent vectors of uncontrolled
+index would not suffice for either purpose.
+
+The registered minima have at most four opposite pairs. The data used
+at each application include a value above the minimum, so the same
+restriction holds for a competing lattice.
+
+\pg
+\section{Adding one column with real products}\label{extension}
+
+Fix a cutoff $C$ and suppose we know all squared lengths through $C$.
+Record only one occurrence per opposite pair, retaining repeated
+values from different pairs. At each step keep twice the Gram of the
+chosen vectors, and the multiset of values still unused. If the
+current size is less than four and the multiset is empty, this
+cutoff has not certified the claim.
+
+By Lemma~\ref{round}, the first unused value $d$ must be the squared
+norm of the next vector $v$. Remove one occurrence. For each old
+axis $v_i$ write
+\[
+   x_i=2\langle v_i,v\rangle,\qquad
+   \norm{v\pm v_i}^2=d+d_i\pm x_i.
+\]
+If $d+d_i\le C$, the shorter value must occur among the remaining
+data. Subtracting it from $d+d_i$ gives $|x_i|$. The two length
+slots are distinct as opposite pairs even when the numbers agree.
+Check the other slot if it falls within range. Reverse $v$, if
+necessary, to make the first nonzero product positive. If the mean $d+d_i$
+of the two slot values exceeds $C$, request a longer input.
+
+This is the point at which entries of a putative real rival acquire
+arithmetic constraints. For an integral observed list the $x_i$
+are integers. Integral products in the ordinary Gram are never
+assumed.
+
+The routine \texttt{extensions} in \prog{lattice} also tries
+$v\pm(v_i+v_j)$ and $v\pm(v_i-v_j)$ as soon as both products are
+known. These are necessary tests. For the definitive comparison,
+keep only positive definite extensions and enumerate \emph{all}
+new pairs through $C$. In basis coordinates, give the last coordinate
+positive sign. Subtract their values from the original unused multiset,
+once per pair, rejecting any deficit. At rank four require no remainder.
+
+Each choice made by a true rival survives these steps. Conversely a
+surviving full Gram visibly gives the required list through $C$.
+
+\pg
+\section{Exact ellipsoids and basis changes}\label{enum}
+
+Here is the integer recursion underlying the enumeration.
+For a stored double Gram $H$, initially set $(D,T)=(1,H)$.
+At each step partition $T=\m{a&w^t\\w&J}$ and replace
+\[
+          (D,T)\longmapsto\left(a,\frac{aJ-ww^t}{D}\right).
+\]
+The entries of $T$ are bordered minors of the initial matrix.
+Indeed $T/D$ is the Schur complement after minimizing the eliminated
+coordinates, and $D$ is the corresponding leading principal minor.
+Taking the next Schur complement gives the displayed recurrence,
+including exact division. Positive pivots test positive definiteness.
+
+Enumerate coordinates in reverse. For the tail $y$ let $h$ be its
+value under the next $T$, using zero at the empty tail. A next
+integer $x$ is possible only within
+\[
+      (ax+w^ty)^2\le D(2Ca-h).
+\]
+The current integer value passed back to the preceding step is
+$((ax+w^ty)^2+Dh)/a$. At the top it equals twice the squared length.
+Reject negative right sides and take the integer square root before
+rounding the interval ends. No floating point decision is needed.
+The last nonzero coordinate is chosen positive, or the last
+coordinate itself is required positive for an extension.
+
+\op{Isometry} For a prospective congruence $V^t H V=H'$,
+the diagonal of $H'$ specifies the lengths of the columns of $V$.
+Enumerate their possible vectors in $H$, starting with the
+smallest candidate set. Fix the first sign. As each column is
+adjoined require every product with earlier columns to agree.
+Check the determinant is $\pm1$ and the product is exactly $H'$.
+This exhaustive test both separates the input classes and identifies
+the leaves. It uses equality of determinants only as a necessary
+test for a particular congruence of two already specified matrices.
+
+\pg
+\section{What the calculation leaves}\label{receipt}
+
+Use the first Gram of each component. Let $b$ be the sum of its
+two largest diagonal entries. Try cutoffs
+\[
+       b,\quad \lceil3b/2\rceil,\quad 2b,\quad 3b,\quad 4b
+\]
+in order. If any live partial basis needs more data or a completed
+basis cannot be identified, restart at the next cutoff. A success
+means that every full leaf has been mapped and every input class
+has been recovered. For $2{,}355$ components we get the following
+figures, counting the successful attempts alone.
+\[
+\begin{array}{rrrr}
+\toprule
+\text{Rank}&\text{Rows tried}&
+           \text{Positive definite}&\text{Kept}\\
+\midrule
+1&2{,}355&2{,}355&2{,}355\\
+2&5{,}485&5{,}485&5{,}213\\
+3&20{,}284&20{,}284&10{,}713\\
+4&117{,}760&117{,}760&8{,}527\\
+\bottomrule
+\end{array}
+\]
+There are $897,1453,4,1,0$ successes at the five cutoffs respectively.
+Rows tried are those passing the necessary tests on $v\pm(v_i\pm v_j)$;
+every one of them was positive definite. These figures describe the
+procedure, and no theorem depends on them.
+The routine \texttt{extensions} requests a longer input as soon as an
+axis has $d+d_i>C$, even if an earlier axis of the same partial basis
+has no admissible product. Thus component $722$, with $b=172$, needs
+the second cutoff $258$ and 89 entries: one partial basis of rank three
+has no admissible first product but would need $d+d_3=180$. Discarding
+such a basis first certifies $722$ at $b$ with 41 entries, and gives
+$898,1452,4,1,0$ successes and $5{,}215$ and $10{,}718$ kept bases at ranks
+two and three. See \texttt{census.py --group 722 --json}.
+
+The first shell has one, two, three or four opposite pairs in
+$2{,}211,92,50,2$ components respectively. Equal inputs in a component
+are checked as full lists by Proposition~\ref{all}, and the
+congruence search distinguishes all its members.
+
+If $m$ pairs occur through $C$, the first $2m+1$ entries force all
+their counts. Entry $2m+1$ is strictly above $C$. The largest such
+sufficient number in this calculation is $8{,}229$, at $4494$.
+The next two largest are $8{,}217$ at $4608$ and $8{,}191$ at $4486$.
+
+We set aside component $4482$ for the separate proof below. Its
+shape makes an unqualified uniform bound quite expensive, but also
+makes it possible to see exactly what happens at the last few entries.
+
+\pg
+\section{The two lists that separate last}\label{last}
+
+The two components that agree for 912 entries have the same
+three-dimensional part. Write
+\[
+ H(G,x,d)=\m{G&x/2\\ x^t/2&d},\qquad
+ \rho_G(x)=x^tG^{-1}x/4.
+\]
+Here $G$ is a ternary Gram and $x$ is a column. We write columns
+as triples. The determinant is $\det(G)(d-\rho_G(x))$.
+
+We give two examples of this shape. Both will be used in the
+companion paper~\cite{rays}. The first has
+\[
+ A=\m{18&-6&6\\-6&24&-6\\6&-6&42},\qquad
+ \begin{aligned}
+ x_+&=(10,-20,26),\\
+ x_-&=(-14,-8,-22).
+ \end{aligned}
+\]
+Here $\det A=15{,}552$ and $\rho_A(x_\pm)=7$. With these columns
+we get components $3858$ and $4482$ by taking $d=898$ and $8026$
+respectively. To match each second matrix reverse the sign of the
+second basis vector. Their determinants are $13{,}856{,}832$ and
+$124{,}711{,}488$ respectively.
+
+The second example has
+\[
+ B=\m{34&8&-14\\8&40&-16\\-14&-16&82},\qquad
+ \begin{aligned}
+ x_+&=(30,-12,-42),\\
+ x_-&=(18,36,-54).
+ \end{aligned}
+\]
+Now $\det B=93{,}312$ and $\rho_B(x_\pm)=27/2$. In each example
+the two signs specify the target pair.
+
+We study $d>72$ for $A$ and $d>132$ for $B$. As $d$ grows,
+the first vector outside the ternary lattice arrives later and
+later. Once it arrives, the remaining question will involve only
+a few translates, independent of $d$. The first step is to see
+why the two signs give a single target list.
+
+\pg
+\section{A coordinate bijection}\label{sign}
+
+Put
+\[
+ E_\sigma=\m{4&-2&8&3\sigma\\-2&4&2&-1\\-2&-2&2&1\\0&0&0&1},
+ \qquad \sigma=\pm1.
+\]
+Use its columns as a basis. With diagonal weights
+$(1/2,1,3/2,s)$ on the ambient coordinates we get
+$H(A,x_\sigma,7+s)$. With weights $(3,3/2,1,r/2)$ we get
+$H(B,x_\sigma,(27+r)/2)$ after the following basis change.
+Write $h=-\sigma$ and take columns
+\[
+ (h,h,0,0),\quad(0,h,0,0),\quad(-2h,-h,h,0),
+\]
+and $(-1,0,0,1)$ for the plus sign or $(1,1,0,1)$ for the minus
+sign. These changes have determinant $\pm1$.
+
+For a direct comparison with Conway and Sloane~\cite[Theorem 1]{CS}
+let
+\[
+ T_\sigma=3\sigma I+\m{0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0},
+ \qquad J=\diag(-1,-1,1,1).
+\]
+We have $T_\sigma T_\sigma^t=12I$. Since $T_\sigma J E_\sigma/12$
+is integral unimodular, the columns of $J E_\sigma$ generate the
+row lattice of $T_\sigma$.
+
+An integer column $y$ belongs to this row lattice just when
+$T_\sigma y\equiv0\bmod 12$. Its entries have the same parity.
+Modulo three the solutions are $(v-u,u,v,-u-v)$, with at least
+one coordinate zero. Negate the first coordinate $j$ divisible by
+three, obtaining $z$. Modulo three the condition for the opposite
+sign holds. Modulo four, since each entry of $T_{-\sigma}$ is odd,
+\[
+ T_{-\sigma}z\equiv 2y-2y_j\ones\equiv0.
+\]
+The return operation chooses the same $j$. This bijection preserves
+every coordinate square, so both pairs agree at all lengths.
+
+\pg
+\section{Hearing the ternary part}\label{ternary}
+
+For the remainder let $G=A$ or $B$. Set $C_0=72$ or $132$
+respectively. For a real number $y$ write
+\[
+       L_G(y)=\#\{v\in\Z^3\setminus\{0\}:G[v]\le y\}.
+\]
+This counts both signs. Thresholds below will be stated as a
+ternary count plus an odd number of additional entries.
+
+Through $C_0$ the reference list is exactly the ternary list.
+Indeed the last coordinate $j$ contributes at least
+$j^2(d-\rho_G(x_\pm))$ by projection. For $|j|=1$ the
+minimum is $d$, as also checked on the next page.
+
+Start with these lengths through $C_0$, knowing that the next
+entry is higher. Apply Section~\ref{extension} just three times,
+with no assumption on how early an independent fourth direction
+might start. All products are in reach, since the largest mean
+$d+d_i$ is $42+24=66\le72$ for $A$ and $82+40=122\le132$ for $B$.
+The table gives extensions tried and retained.
+\[
+\begin{array}{lccc}
+\toprule
+ &1&2&3\\
+\midrule
+ A&1/1&1/1&2/1\\
+ B&1/1&1/1&1/1\\
+\bottomrule
+\end{array}
+\]
+The single remaining ternary Gram is congruent to $G$ and exhausts
+the data through $C_0$. This is the computation \texttt{section}
+in \prog{ends}. Each diagonal length of $G$ has a unique opposite
+pair. Since every off-diagonal product is nonzero, $\Aut(G)=\{\pm I\}$.
+
+Thus any rival matching the prefixes considered below contains
+this same saturated ternary lattice. Remove all its known entries.
+The first unused value is $d$. A shortest vector outside the
+ternary part completes the basis by Lemma~\ref{round}. Write the
+unknown column as $x$. Its squared projection $\rho_G(x)$ is at most
+\[
+                a=\tr(G)/4 .
+\]
+Indeed rounding the three coefficients of its projection as in the
+lemma gives a translate with squared projected length at most $a$,
+and the chosen vector is already shortest among its translates.
+
+\pg
+\section{The last coordinate costs only a few offsets}\label{offset}
+
+Use $L=32$ for $A$ and $L=52$ for $B$. No vector with $|j|\ge2$
+appears through $d+L$, since $4(d-a)>d+L$. Take the representative
+$j=1$ of each other pair outside the ternary part. Its value is
+\[
+              d+F_x(v),\qquad F_x(v)=G[v]+x^tv.
+\]
+The translate $v=0$ gives offset zero. For the two signs of each
+reference the complete offset lists through $L$ are
+\[
+\begin{array}{ll}
+ A& 0,\ 4,\ 8,\ 16,\ 20,\ 24,\ 28,\ 32,\ 32,\\
+ B& 0,\ 4,\ 16,\ 28,\ 36,\ 40,\ 52,\ 52.
+\end{array}
+\]
+Each entry represents two positive eigenvalues. In particular
+there is just one outside pair at $d$.
+
+Here is a short way to verify this calculation and to bound the
+work for unknown columns. The projection inequality gives
+\[
+   F_x(v)\ge G[v]-2\sqrt{aG[v]}\ge G[v]/2-2a.
+\]
+It suffices to keep the vectors with $G[v]\le4a+2L$. The
+cutoffs $148,260$ give respectively $58,54$ nonzero vectors,
+retaining both signs. The same test applies directly to each
+reference, since $\rho_G(x_\pm)\le a$.
+
+Once the offset $4$ is heard the pair at $d$ is unique outside
+the ternary part in any rival as well. An isometry must carry the
+span of the short vectors to itself and this outside pair to its
+counterpart. Thus two possible columns describe the same class
+exactly when they agree up to overall sign. In particular the
+reference classes are distinct in both examples.
+
+\pg
+\section{Two translates leave a line}\label{lines}
+
+Let $b=8$ for $A$ and $b=16$ for $B$. Suppose the first three
+offsets are $0,4,b$. We allow more copies of $b$. Choose $u,v$
+with $F_x(u)=4$ and $F_x(v)=b$.
+
+\begin{lemma}
+Each of $u,v$ is the unique shortest representative up to sign of
+its class modulo $2\Z^3$, measured in $G$. They are independent.
+\end{lemma}
+\begin{proof}
+For $z=u$ or $v$, suppose $w\equiv z\bmod 2$ satisfies
+$w\ne\pm z$ and $G[w]\le G[z]$. Write
+$p=(z+w)/2$, $q=(z-w)/2$. These are nonzero, and
+$4\langle p,q\rangle=G[z]-G[w]\ge0$. Hence
+$F_x(z)\ge F_x(p)+F_x(q)$. This excludes $z=u$. For $z=v$
+both summands must come from $u$ since each is positive and
+less than $b$. But $F_x(2u)=8+2G[u]>b$.
+
+A shortest nonzero representative as above is primitive. An even
+multiple is excluded by zero and an odd multiple of magnitude
+at least three by division. Dependence would therefore mean
+$v=-u$, impossible since $4+b<2G[u]$: the minimum of $G$ is $18$
+for $A$ and $34$ for $B$.
+\end{proof}
+
+Find these directions in the finite vector list of
+Section~\ref{offset}. No omitted vector can tie a retained
+representative. There are six directions for $A$, seven for $B$.
+Choose the sign of $x$ so that the first nonzero entry of $u$
+is positive. Try both signs of the other direction. Solve
+\[
+  x^tu=4-G[u],\qquad x^tv=b-G[v].
+\]
+Intersect the resulting line with $F_x(w)\ge b$ for every other
+retained nonzero $w$. The result is 24 nonempty closed segments
+for $A$, 26 for $B$, allowing points. At both ends $\rho_G(x)\le a$
+by substitution. Convexity gives the bound throughout.
+
+\pg
+\section{Counting the remaining columns}\label{table}
+
+Write a segment as $p+tr$. Cut it wherever a nonconstant
+$F_{p+tr}(w)$ meets any requested offset from $b$ on. Inspect
+each endpoint and one midpoint per open interval. Comparisons to
+the requested numbers are constant inside that interval, even if
+two other offsets cross there. When $b$ repeats use only the
+least $v$ attaining it, comparing coordinates from the first; this
+only prevents counting a column twice. This gives $223$ pieces
+for $A$ and $233$ for $B$ including singletons.
+
+Here are the numbers of classes after hearing each successive
+offset. Each row includes all earlier entries, but the final
+multiplicity is a lower bound. The first two offsets $0,4$ are
+implicit.
+
+The $k$-th outside pair, at offset $R_k$ in the reference, is first
+heard at entry $L_G(d+R_k)+2k-1$: all ternary entries through $d+R_k$,
+both copies of each earlier outside pair and one copy of the $k$-th.
+One entry fewer leaves a set of classes between this row and the
+preceding one. It is the preceding row when $R_{k-1}=R_k$ or when no
+ternary value lies in $(d+R_{k-1},d+R_k]$. At $d=8026$ the offsets $8$
+and $32$ share their values with $16$ and $20$ ternary entries.
+\[
+\begin{array}{rrr@{\hspace{2em}}rrr}
+\toprule
+ A&\text{All}&\text{Fixed volume}&B&\text{All}&\text{Fixed volume}\\
+\midrule
+ 8&\infty&10&16&\infty&8\\
+16&\infty&5 &28&\infty&5\\
+20&\infty&3 &36&7&2\\
+24&7&2       &40&4&2\\
+28&3&2       &52&2&2\\
+32&3&2       &52&2&2\\
+32&2&2       &&&\\
+\bottomrule
+\end{array}
+\]
+At fixed volume count the roots of
+$\rho_G(p+tr)=\rho_G(x_+)$ on each piece. For an open interval,
+split the quadratic also at its vertex, count zeros there and
+strict sign changes on either side, and exclude both endpoints.
+Thus rational arithmetic suffices for the counts even when it
+does not suffice for the columns themselves.
+
+For example, in $B$ the column $(6,-36,46)$ gives
+$0,4,16,28,36,36,40$ at the start. It is among the seven in the
+row for $36$ because the listener has heard just one $36$.
+Descending to the next row removes this column.
+
+\pg
+\section{Sharp bounds without volume}\label{novol}
+
+\begin{prop}\label{long}
+For $d>C_0$ the following depths are necessary and sufficient.
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{Finitely many classes}&\text{Only the original pair}\\
+\midrule
+ A& L_A(d+24)+11&L_A(d+32)+17\\
+ B& L_B(d+36)+9&L_B(d+52)+13\\
+\bottomrule
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+When two ordered lists differ in a multiplicity for the first time
+at $y$, their common prefix includes the smaller multiplicity at
+$y$. If a common list is merged into both, the prefix increases by
+the number of its entries \emph{through} $y$, including all ties.
+
+For $A$ the sixth outside pair arrives at $d+24$ and the ninth
+at $d+32$. For $B$ the fifth arrives at $d+36$ and the seventh
+at $d+52$. By the table, reaching the earlier pair leaves finitely
+many choices, and reaching the later one leaves
+exactly the original two. For $B$ just the first of the two
+$52$'s suffices. The merge observation bounds the position of every
+earlier failure, proving sufficiency.
+
+For sharpness at the earlier pair take $x=(-2,-20,z)$ in $A$
+or $(6,-36,z)$ in $B$, with $z$ near zero. At zero the offsets
+strictly before $24$ or $36$ agree, all their translating vectors
+have last entry zero, and every other offset is strictly higher
+than the threshold. This is checked in the finite lists on
+page~\pageref{offset}, with $\rho_G(x)<a$. The same holds in a
+neighbourhood. These continua agree up to the preceding entry.
+
+For the later pair take $(-2,-20,18)$ in $A$. After $28$ this
+column gives $32,36$ instead of $32,32$. In $B$ use $(6,-36,-18)$.
+Its next offset after $40$ is $60$. The merge observation gives
+both claimed last failures.
+\end{proof}
+
+\pg
+\section{What the determinant saves}\label{vol}
+
+\begin{prop}\label{known}
+When the volume is given, put $\alpha=(428-24\sqrt{69})/11$.
+The sharp bounds for $d>C_0$ are
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{Finitely many classes}&\text{Only the original pair}\\
+\midrule
+ A&L_A(d+8)+5&L_A(d+\alpha)+11\\
+ B&L_B(d+16)+5&L_B(d+36)+9\\
+\bottomrule
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+The first row of the table on page~\pageref{table} gives finiteness
+at the third offset. To see sharpness, intersect the ellipsoid
+$\rho_G(x)=\rho_G(x_+)$ with the plane keeping the offset $4$.
+The first two nonzero translating vectors at $x_+$ are
+$(0,1,0),(-1,0,0)$ in $A$ and $(-1,0,0),(-1,1,0)$ in $B$.
+The two constraint gradients are independent. Tangents $(-3,0,1)$
+and $(0,3,-4)$ respectively increase the third offset. It is
+simple and the other offsets stay higher locally. These arcs
+give infinitely many classes up to one entry before the claim.
+
+For $A$ just one extra class remains through $20$. Take
+$x=(-2,-20,z)$ where
+\[
+       11z^2-68z-3508=0,\qquad 18<z<22 .
+\]
+The equation is the determinant condition. Its next offset is
+$42-z=\alpha$, strictly between $20$ and $21$, from $(0,0,-1)$.
+This assertion follows by linear comparison at $18,22$ on the
+finite list. The extra entry occurs before the reference offset
+$24$. Hence it first disagrees at $L_A(d+\alpha)+11$. This depth also
+suffices. By the table only this class remains besides the references
+after the offset $20$. The reference has exactly $L_A(d+\alpha)+10$
+entries up to $d+\alpha$, since its outside offsets up to $\alpha$ are
+$0,4,8,16,20$. So its entry at that depth is its first entry above
+$d+\alpha$. A rival matching it has the reference's list through
+$d+\alpha$, which the extra class does not.
+
+For $B$ the table gives sufficiency at $36$. Take $x=(6,-36,z)$,
+where $z=10+4\sqrt{73}$ solves $z^2-20z-1068=0$.
+It matches through $28$ but the next offset $82-z$ exceeds $36$,
+by the same comparison at $42,46$. This gives sharpness.
+\end{proof}
+
+\pg
+\section{The last two entries for component 4482}\label{endproof}
+
+At $d=8026$ the ternary counts are
+\[
+\begin{array}{r|rrrr}
+ k&8&20&24&32\\
+\hline
+ L_A(d+k)&24{,}250&24{,}334&24{,}334&24{,}354 .
+\end{array}
+\]
+The count at $\alpha$ equals that at $20$ since the squared
+lengths in $A$ are integers. Propositions~\ref{long} and~\ref{known}
+now give all four entries in Theorem~\ref{main}. All other lists
+required at most $8{,}229$ entries by Section~\ref{receipt}. This
+completes the proof.
+
+\op{Reconstructing the last failure} At $d+32=8058$ the two
+reference columns have nine outside pairs through this level.
+The false column $(-2,-20,18)$ has only eight. The following
+prefix therefore works for all three classes,
+\[
+                 24{,}354+2\cdot8=24{,}370.
+\]
+The next entry is still $8058$ in the reference list and is
+strictly larger for the false column. The failure is a deficit in
+a multiplicity. A comparison of distinct values would overlook
+the deciding entry.
+
+\op{The scope of the result} All bounds in Theorem~\ref{main}
+use the scale of the given list. Theorem~\ref{internal} addresses a
+different promise, for which even a change of units is harmless.
+The register supplies the tests, while the inverse proof allows
+real rivals outside the register.
+
+There cannot be a fixed depth that does this job for all flat
+four-tori. Even within the $A$ example, $L_A(d+24)$ grows without
+bound as $d$ increases. The companion traces both examples all the
+way to the opposite end, where the short direction changes and the
+long ternary calculation no longer applies.
+
+\pg
+\section{How to check the calculations}\label{commands}
+
+The proofs above specify the finite tests. The accompanying programs
+implement them using the Python standard library. Use Python 3.11
+or later and open a terminal in the directory containing the programs.
+The file \texttt{VERIFY.md} lists the expected output. The program
+\texttt{audit.py} checks the files, and \texttt{check.py} runs the
+checks at three depths, by default, with \texttt{--inverse} and with
+\texttt{--full}.
+
+\op{One example} Start with
+\begin{verbatim}
+python -I -B ends.py
+python -I -B census.py --group 4482
+\end{verbatim}
+The first prints the two segment counts and the columns of the
+table on page~\pageref{table}. The second ties the example to
+the deposited Gram matrices. Use \texttt{--json} on either command
+for the intermediate numbers, including the competing columns
+and the quadratics used in the fixed-volume check.
+
+\op{The register} Run these in order.
+\begin{verbatim}
+python -I -B inputs.py
+python -I -B census.py
+python -I -B theta.py
+python -I -B theta.py --all
+\end{verbatim}
+The third command compares the theta coefficients for five
+components, including the one that forces the sharp depths.
+The last command covers all components. It is the longest
+calculation and can be divided by first matrix ID with
+\texttt{--range FIRST LAST}. Both endpoints are included.
+The command \texttt{census.py --group 722 --json} shows the counting
+convention described on page~\pageref{receipt}.
+
+The archive also contains the companion paper \emph{Sixty-three
+eigenvalues on two reciprocal families}. It uses the two examples
+of Section~\ref{last} at every positive choice of their free
+ambient weight. The inverse argument there accepts a prefix of
+fixed size and asks which weights it covers.
+
+\op{Assistance and review} AI systems assisted with mathematical
+reasoning, programming, writing and internal checks. This is a
+computer-assisted preprint. It has no independent human referee
+report.
+
+\pg
+\pdfbookmark[1]{Pointers to the literature}{literature}
+\section*{Pointers to the literature}
+The geometric conventions in~\cite{NRR} allow a direct translation
+between lattice lengths and Laplace spectra. The modular forms
+input used here is the classical one in~\cite{Zagier}.
+The dataset comes from~\cite{census}. The other inverse results
+listed below provide context. The calculations here do not depend
+on their classifications.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{NRR}
+E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bull. Amer. Math. Soc. 60 (2023), 39--83. \doi{10.1090/bull/1770}.
+\bibitem{census}
+bigjokker. \emph{Rank-four isospectral census: exact two-class
+fibres for 909 named spectra}. Register and preprint, version
+2026-12-11. \doi{10.5281/zenodo.25095734}.
+\bibitem{exact}
+bigjokker. \emph{Exactly three theta mates for a family of
+rank-four lattices}. Preprint, 2026. \doi{10.5281/zenodo.23853936}.
+\bibitem{triples}
+bigjokker. \emph{Indecomposable isospectral lattice triples in
+every dimension at least four}. Preprint, 2026.
+\doi{10.5281/zenodo.25068466}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane.
+\emph{Four-dimensional lattices with the same theta series}.
+Int. Math. Res. Not. 1992, no.~4, 93--96.
+\doi{10.1155/S1073792892000102}.
+\bibitem{Zagier}
+D. Zagier. \emph{Elliptic modular forms and their applications}.
+In \emph{The 1-2-3 of Modular Forms}, Springer, 2008.
+\doi{10.1007/978-3-540-74119-0}.
+\bibitem{full}
+bigjokker. \emph{Which lattices share a length spectrum?
+The Conway--Sloane family and the 105 pencil}. Version 1.0.0,
+2026. \doi{10.5281/zenodo.25635302}.
+\bibitem{rays}
+bigjokker. \emph{Sixty-three eigenvalues on two reciprocal families}.
+Companion paper in this archive, \texttt{families.pdf}.
+\end{thebibliography}
+\end{document}

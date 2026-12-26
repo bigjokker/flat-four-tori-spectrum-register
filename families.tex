@@ -1,0 +1,1229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.26in,vmargin=1.0in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Sixty-three eigenvalues on two reciprocal families},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Sixty-three eigenvalues\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.18}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\prog}[1]{\texttt{#1.py}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\row}[1]{\begin{smallmatrix}#1\end{smallmatrix}}
+\newcommand{\sg}{\sigma}
+\newcommand{\key}[1]{\textsf{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ds}{\displaystyle}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Sixty-three eigenvalues on two reciprocal families\par}
+\vspace{10pt}
+{\large bigjokker\par}
+\vspace{5pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+
+\begin{abstract}
+How much of the spectrum determines a flat torus up to its
+isospectral partners? For two one-parameter families we find
+exactly where the first 63 positive eigenvalues suffice among
+all flat four-tori. Both ranges are open intervals. We determine
+the optimal length of the observation near each end of both
+families. Two isolated parameter values require special care.
+At one of them two additional positive definite forms enter and
+leave the answer in a single step. The proofs combine linear
+comparisons in one variable with elementary geometry of lattices.
+\end{abstract}
+
+\section{Two ways a short list can fail}
+
+One obstruction is easy to picture. If a fourth direction in the
+frequency lattice is extremely expensive, the beginning of the
+list shows a three-dimensional lattice. Even after the first new
+length, the listener still has to recover the angle information.
+
+The other obstruction occurs when one direction is very cheap.
+Then every projected vector in three dimensions gives many
+different lifts. Their interlacing ordered values can conceal
+the projection itself. A wrong transverse product can even give
+the right first lift, then fail at the next one.
+
+We measure squared lengths. On $\R^4/\Lambda$ these are the
+positive Laplace eigenvalues on functions divided by $4\pi^2$,
+given by nonzero vectors in $\Lambda^*$. Count both signs and
+all other multiplicities. Rivals have arbitrary real positive
+definite Grams up to $\GL_4(\Z)$. No volume is specified.
+
+\pg
+\section{The two families and the answer}\label{result}
+
+For $\sigma=\pm1$ use the four columns of
+\[
+ E_\sigma=\m{4&-2&8&3\sigma\\-2&4&2&-1\\-2&-2&2&1\\0&0&0&1}
+\]
+as a frequency lattice basis. Its Gram is $E_\sigma^t W E_\sigma$.
+We write $P(s)$ for the two signs with $W=\diag(1/2,1,3/2,s)$
+and $D(r)$ for those with $W=\diag(6,3,2,r)$. Both parameters
+are positive. The signs give the same lengths.
+
+Let $N$ be the least number of positive entries which force every
+matching real rival to be isometric to a displayed member. The
+number of classes is two unless the two members are isometric.
+
+\begin{thm}\label{thresholds}
+The first 63 entries suffice exactly on the following intervals.
+The right column lists all parameters giving just one class.
+\[
+\begin{array}{lcc}
+\toprule
+       & N\le63 & \text{One class}\\
+\midrule
+ P(s)&1/259<s<87&s=1/2,\ 1,\ 3/2\\
+ D(r)&1/69<r<333&r=2,\ 3,\ 6\\
+\bottomrule
+\end{array}
+\]
+At the four displayed endpoints, from left to right in each row,
+the sharp numbers are $65,67$ for $P$ and $65,65$ for $D$.
+\end{thm}
+
+Thus dualizing a frequency lattice need not preserve its recovery
+cost. For instance $P(1/200)$ is determined by this prefix and
+its rescaled dual $D(600)$ is not. A common positive scaling of
+the observations and of their targets does not change $N$.
+
+We prove exact formulas outside compact intervals. Inside them
+we establish the sufficiency of 63. We do not assert that every
+interior parameter needs that many entries.
+
+The right column has a short explanation. At these parameters two
+weights are equal, and exchanging the two coordinates with suitable
+signs carries one sign to the other (Section~\ref{dual}).
+Proposition~\ref{expensive} and Theorem~\ref{small} give two classes
+outside the compact intervals, and the calculation in
+Section~\ref{verify} shows that no other parameter inside them gives
+one class. The register paper~\cite{register} asks the same
+question for 2,356 fixed lists. Its components $3858$ and $4482$ are
+$P(891)$ and $P(8019)$, far to the right of the interval above. At
+$P(8019)$ Proposition~\ref{expensive} gives its sharp $24{,}371$.
+
+\pg
+\section{Coordinates and reciprocity}\label{dual}
+
+For an elementary check of the sign rule set
+\[
+ T_\sigma=3\sigma I+\m{0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0}.
+\]
+These are the Conway--Sloane rows~\cite[Theorem 1]{CS}.
+With $J=\diag(-1,-1,1,1)$ the product $T_\sigma J E_\sigma/12$
+is integral unimodular. Since $T_\sigma T_\sigma^t=12I$, the
+columns of $J E_\sigma$ generate the row lattice of $T_\sigma$.
+The coordinate sign change $J$ preserves both diagonal metrics.
+
+For an integer column $x$ in this row lattice one has
+$T_\sigma x=0\bmod12$. All four entries have the same parity.
+Modulo three the kernel is $(v-u,u,v,-u-v)$ so some coordinate
+vanishes. Negate the first such coordinate. The new column
+satisfies the opposite sign condition modulo three. Modulo four
+its image by $T_{-\sigma}$ is $2x-2x_j\ones=0\bmod4$ where $j$
+is the selected index. This gives an involution preserving every
+coordinate square.
+
+For the diagonal metric $W$ the basis dual to these rows gives
+\[T_\sigma W^{-1}T_\sigma^t/144.\]
+Multiplication by $432$ changes the weights of $P(s)$ to
+$(6,3,2,3/s)$. Hence $D(3/s)$ represents the reciprocal lattices,
+with the same sign, in this squared-length scale.
+
+\op{Coordinate permutations} One checks that every even permutation
+of the four ambient coordinates, with suitable signs, maps the lattice
+of $E_\sigma$ onto itself, and every odd one maps it onto the lattice
+of $E_{-\sigma}$. For instance $y\mapsto(y_2,-y_1,y_4,-y_3)$,
+$(y_3,-y_4,-y_1,y_2)$ and $(y_4,y_3,-y_2,-y_1)$ preserve both lattices,
+while $y\mapsto(-y_4,y_2,-y_3,-y_1)$, $(-y_1,-y_4,y_3,-y_2)$ and
+$(-y_1,y_2,y_4,y_3)$ exchange them. To check such a map $S$, verify
+that $E_{\pm\sigma}^{-1}SE_\sigma$ is integral. A signed permutation
+changes a diagonal metric only by permuting its weights.
+
+\op{Earlier results} The sign changes give the full-spectrum
+identity. For full-spectrum rigidity see~\cite{full}. Here we
+derive the precise finite tests directly, including the points
+where the signs describe the same torus. We use two elementary
+lemmas and the long-direction calculation of the accompanying
+paper~\cite{register}.
+
+\pg
+\section{When one direction is expensive}\label{long}
+
+We recall the ordinary Gram notation
+$H(G,x,d)=\left(\begin{smallmatrix}G&x/2\\x^t/2&d\end{smallmatrix}\right)$
+and ternary counting function
+$L_G(y)=\#\{v\in\Z^3\setminus\{0\}:G[v]\le y\}$. Put
+\[
+ A=\m{18&-6&6\\-6&24&-6\\6&-6&42},\qquad
+ B=\m{34&8&-14\\8&40&-16\\-14&-16&82}.
+\]
+The examples in Sections 12--13 of~\cite{register} are
+$P(s)=H(A,x_\sigma,7+s)$ and
+$D(r)=2H(B,x_\sigma,(27+r)/2)$ up to a basis change.
+The factor two on $D$ matters for checking numerical values.
+
+\begin{prop}\label{expensive}
+At the indicated parameters the signs give distinct classes and
+\[
+\begin{array}{ll}
+ N_P(s)=L_A(s+39)+17 & (s>65),\\
+ N_D(r)=L_B((r+131)/2)+13 & (r>237).
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Apply the sharp bounds without volume from Section 18
+of~\cite{register}. For clarity, their deciding tests use the
+ninth outside pair at $d+32$ in $A$, and the seventh at $d+52$
+in $B$. The column $(-2,-20,18)$ misses just the second $32$
+in the first example. The column $(6,-36,-18)$ misses both
+$52$'s in the second. All earlier ternary ties must be counted.
+\end{proof}
+
+At $s=87$ the ternary bound passes through $126$, increasing
+the number of opposite pairs from $23$ to $25$. At $r=333$ it
+passes through $232$, increasing the number from $24$ to $26$.
+The formulas are nondecreasing, proving both right endpoints of
+Theorem~\ref{thresholds}. Just below the endpoints the sharp
+numbers are $63$ for $P$ and $61$ for $D$, so they jump from $63$
+to $67$ and from $61$ to $65$. These counts can be obtained by
+completing the square twice, or by \prog{rays}.
+
+\pg
+\section{When one direction is cheap}\label{cheap}
+
+Put $t=1/s$ for $P$ and $t=1/r$ for $D$. In this part scale
+all squared lengths by $t$. For the indicated ranges define
+$B_P(y)$ and $B_D(y)$ to be the number of positive entries
+through $y$ in the scaled list. The dependence on $t$ is implicit.
+
+\begin{thm}\label{small}
+For $P$ with $t>63$ the sharp depth is
+\[
+ N_P(1/t)=B_P(10t+64)-1+2\mathbf1_{\{t=129/2\}}.
+\]
+For $D$ with $t>45$ the sharp depth is
+\[
+ N_D(1/t)=
+ \begin{cases}
+ B_D(36t+16)-1&45<t<57,\\
+ 59&t=57,\\
+ B_D(35t+73)+1&t>57.
+ \end{cases}
+\]
+Each of these spectra has two classes.
+\end{thm}
+
+The opposing signs before the final $1$ have a practical meaning.
+A rival that misses a pair at the last value fails on entry
+$B(y)-1$. A rival adding a pair at a value $y$ fails on
+$B(y)+1$, even if there was no reference vector exactly there.
+In either case equality through an odd number of entries implies
+equality through the next one by opposite signs.
+
+At $t=129/2$ the ordinary expression gives $35$ instead of $37$.
+At $t=57$ an early extra term coincides with a required one.
+These are actual gains in how long a false rival can fit.
+In the proofs we require all multiplicities strictly below a
+terminal value, and only the observed lower bound at that value.
+
+Sections~\ref{project}--\ref{thinDend} prove this theorem.
+Section~\ref{count} translates it into both left endpoints.
+The remainder checks the compact middle ranges.
+
+\pg
+\section{A three-dimensional projection}\label{project}
+
+After scaling, the fourth coordinate is measured in ordinary
+Euclidean units. There is a primitive axis of length $12$.
+The projection has the following basis $a,b,c$ in the first
+three ambient coordinates.
+\[
+\begin{array}{lccc}
+\toprule
+ &a&b&c\\
+\midrule
+ P&(1,1,1)&(2,-2,0)&(3,1,-1)\\
+ D&(1,1,1)&(0,-2,2)&(-1,1,3)\\
+\bottomrule
+\end{array}
+\]
+The Gram of the projection is $tQ$, where respectively
+\[
+ Q_P=\m{3&-1&1\\-1&6&1\\1&1&7},\qquad
+ Q_D=\m{11&-2&3\\-2&20&6\\3&6&27}.
+\]
+The heights of the three lifts modulo $12$ can be taken as
+\[
+            \chi_1=(3,4,-1),\qquad \chi_2=(3,-4,-5).
+\]
+For $P$ these correspond to $-,+$ respectively and for $D$ to
+$+,-$. The height coordinate can be reversed. For a direct
+check append the heights to the three basis vectors and adjoin
+$(0,0,0,12)$. Their determinant has magnitude $144=|\det E_\sigma|$.
+Multiplication by $E_\sigma^{-1}$ gives integer coordinates
+after choosing the height orientation.
+
+Each nonzero projected pair $v,-v$ contributes one opposite
+pair at each occurrence of
+\[
+     qt+(12j+h)^2,\qquad j\in\Z,\quad
+     q=Q[v],\quad h=|\chi(v)\bmod 12|\in[0,6],
+\]
+where $h$ uses the representative nearest zero. Denote this
+whole sequence by $q[h]$. Add the axial pairs $144j^2$ for
+$j=1,2,\ldots$ separately.
+
+\pg
+\section{Recognizing one sequence at a time}\label{steps}
+
+Direct enumeration in the two ternary forms gives the following
+complete rows in the required ranges, in opposite pairs.
+\[
+\begin{array}{cl}
+\toprule
+ \text{Projected bound}& \text{Sequences}\\
+\midrule
+ Q_P\le 10& 3[3],\ 6[4],\ 7[1],\ 7[5],\ 8[4],\ 10[4]\\
+ Q_D\le 37& 11[3],\ 20[4],\ 27[1],\ 27[5],\ 32[4],\
+                   35[1],\ 35[5],\ 36[4]\\
+\bottomrule
+\end{array}
+\]
+For example, bound each coefficient by
+$\lfloor\sqrt{M(Q^{-1})_{ii}}\rfloor$ for bound $M$ and keep
+one overall sign. In $P$ every pair at $11$ has odd height, so
+its first value is greater than $10t+64$ for $t>63$.
+
+The axis is uniquely shortest in both ranges. Any rival therefore
+has a primitive shortest vector of squared length $144$. Subtract
+its nonzero multiples. The orthogonal projection along a primitive
+lattice vector is a lattice, as seen by extending to a basis.
+The heights form an additive map to $\R/12\Z$.
+
+If $m$ is the least remaining value it begins a sequence with
+absolute height $h\in[0,6]$, at this point possibly irrational.
+Write $\Delta=144-24h$. All values of this sequence are
+\[
+      m+144k(k-1)+k\Delta,\qquad k\in\Z .
+\]
+In particular the next two are $m+\Delta,m+288-\Delta$.
+The first gap belongs to $[0,144]$. Finding it determines
+the whole sequence, which may then be removed.
+
+At the start of $P$, only the gap $72$ is available for
+$3[3]$. In $D$, the same observation gives $11[3]$, then
+the gap $48$ gives $20[4]$. In each case the next projected
+group starts more than $144$ after the current minimum.
+
+\pg
+\section{Possible wrong gaps for the first family}\label{gaps}
+
+For $P$ put $H=10t+64$. In this and the next section try to
+identify the remaining sequences in increasing order of their
+first entries. At $6[4]$ take $t>63$, at the two $7$'s take
+$t>67$, and at $8[4]$ take $t>63$ once the earlier ones have
+been identified. We handle the shorter interval separately below.
+
+Both neighbours of a proposed wrong gap must lie strictly below
+$H$. The distances $H-m$ in these four steps are
+\[
+        4t+48,\quad 3t+63,\quad 3t+39,\quad 2t+48.
+\]
+The first is greater than $288$. At the other three steps a
+wrong first gap is at least $24,t-9,2t$ respectively, by the
+available entries on page~\pageref{steps}. This proves the claim.
+At $7[5]$ the bound $t-9$ needs $t>64.5$, which holds there.
+A proposed gap $0$ would be a second occurrence of the head from
+another sequence. This requires $t\le15$, so only positive gaps
+are tried.
+
+Subtract $qt$ at the step $q[h]$. Choose two available occurrences
+above $h^2$ with sum $2h^2+288$. Each has the form
+$(p-q)t+(12j+k)^2$ from a remaining $p[k]$. Only
+$j=-1,0,1$ can occur by the sum bound. If both slopes are zero
+one gets the correct gap. Otherwise the sum determines a rational
+$t$. Here are all wrong choices $(t,\Delta)$.
+\[
+\begin{array}{cl}
+\toprule
+6[4] &(69,102),(75,60),(75,108),(77,86),(85,70),\\
+     &(85,118),(87,96),(93,102),(99,84),(101,86),\\
+     &(123,132),(135,120),(147,132)\\
+7[1] &(75,48),(83,24),(177,48),(201,24),(225,48),(249,24)\\
+7[5] &(153/2,135/2),(129,120)\\
+8[4] &\text{none}\\
+\bottomrule
+\end{array}
+\]
+This computation compares literal occurrences and retains equal
+neighbours when the spectrum supplies both copies. The routine
+\texttt{false\_gaps} in \prog{window} generates the table.
+
+\pg
+\section{The one wrong gap with enough neighbours}\label{wrong}
+
+Here is a finite test for the 21 rows. Remove the proposed
+sequence strictly below $H$, abandoning the branch if a count
+becomes negative. While the current minimum $m'$ satisfies
+$m'+144<H$, take each available next occurrence within $144$
+in turn as its neighbour. Apply the same removal recursively.
+Stop when an unassigned minimum could have its neighbour outside
+the test. We impose no condition on the remaining tail.
+
+In the shifted units of the last page the upper limit is below
+$1728$ in every test, so $|k|\le3$ suffices in the formula on
+page~\pageref{steps}. The sole surviving choice is $t=75$,
+$\Delta=60$ at $6[4]$. Its assigned heads, written as offsets
+from $6t$ and absolute heights, are
+\[
+       (16,7/2),\quad(64,9/2),\quad
+       (124,17/4),\quad(196,21/4).
+\]
+A single occurrence $256$ remains unassigned, below the
+shifted cutoff $364$. These are all the outputs of
+\texttt{peel} in \prog{window} after the wrong choices.
+
+The two first projections, including the already identified
+$3[3]$, have squares $3t$ and $6t+15/4$. The first is shortest,
+and primitive, so the second is independent. Their shorter sum
+or difference has square at most $9t+15/4$ and absolute height
+$1/2$ or $11/2$. It cannot belong to any assigned sequence.
+The first height puts its head at offset at most $229$, where
+there is nothing left. The second could only start at $256$,
+but would require another occurrence at $268$. Thus this last
+choice is impossible as well.
+
+We have proved that $P$ must start with the five stated
+sequences for $t>67$. For $63<t\le67$ the first two are
+already forced. This argument allowed arbitrary real heights.
+
+\pg
+\section{Recovering the projected Gram for the first family}\label{pgram}
+
+Suppose the first five sequences are known. All other projected
+squares are at least $10t-20>9t$, since even the worst lift
+costs only $36$ above its projection. Work in projected units
+divided by $t$.
+
+Let $a,b$ have squares $3,6$. They generate a saturated plane.
+Indeed, independent unbiased rounding of two fractional coefficients
+would give a nonzero remainder of mean square at most
+$9/4<3$. Their shorter sum or difference has square at most
+$9$ and absolute height $1$ or $5$. It must be one of the $7$'s.
+Orient it as $a+b$. Thus $a\cdot b=-1$. The binary form has
+just this pair at $7$. The other $7$ gives a vector $c$ off
+that plane. The same rounding in three coordinates gives mean
+square at most $4<6$. A fractional coefficient on $b$ or $c$
+would keep every remainder off the first line. Primitivity of
+$a$ handles the other case. Hence these vectors are a basis.
+
+Orient $c$ so that $v=a\cdot c\ge0$, and put $w=b\cdot c$.
+From $c-a$ we have $v\le1$. The odd heights of $b\pm c$
+exclude $8[4]$, so $|w|\le(3+20/t)/2<5/3$.
+Applying $2|xy|\le x^2+y^2$ bounds the form below by
+\[
+                 x^2+(10/3)y^2+(13/3)z^2 .
+\]
+Thus through $H$ we have $|y|,|z|\le1$, and $|x|\le1$
+if both are nonzero. In this mixed case all squares exceed
+$8$. On the two coordinate planes with $yz=0$, the only
+possibility for $8$ is $c-a$. Hence $v=1$.
+
+Take the height of $a$ to be $3$ by reversing the axis.
+The absolute heights of $a+b,c$ in some order are $1,5$.
+The absolute height $4$ of $c-a$ forces $\chi_1$ or $\chi_2$
+from page~\pageref{project}.
+
+\pg
+\section{The last product for the first family}\label{pw}
+
+The remaining first term is $10t+16$. In the projected basis
+of the preceding page $a+b-c$ has square $12-2w$ and absolute
+height $4$. It has not yet been counted. This forces $w\le1$.
+Thus $b-c$ has square at least $11$ and odd height. It cannot
+appear through $H$. The same applies to $a-b$.
+
+For clarity the mixed projected values, with $y=1$, are
+\[
+\begin{array}{r|rrr}
+ &x=-1&x=0&x=1\\\hline
+ z=-1&20-2w&13-2w&12-2w\\
+ z=1 &16+2w&13+2w&16+2w .
+\end{array}
+\]
+The coordinate planes supply no other terms in range. On
+$z=0$ use $3x^2-2xy+6y^2$ and on $y=0$ use
+$3x^2+2xz+7z^2$.
+
+Only $a+b-c$ and $b+c$ can give $10t+16$. The latter has
+absolute height $3$ for either character. We obtain
+\[
+          w=1\qquad\text{or}\qquad w_*=(-3+7/t)/2 .
+\]
+At $w_*$ the first lift of $b+c$ agrees but its next is
+$10t+88$. The lift at $H$ is missing. This proves the upper
+bound whenever the first five sequences were forced.
+
+Conversely replacing $w$ by $w_*$ in the displayed reference Gram,
+keeping the heights, gives a positive definite form by strict
+diagonal dominance of the projection. Its first disagreement is
+exactly the missing pair at $H$. All earlier sequences, including
+any ties at $H$, are unchanged. This proves the lower bound
+$B_P(H)-1$ for every $t>63$.
+
+The two true signs are inequivalent. Their unique first and
+second projected pairs have different lengths and must be preserved
+under an isometry. Their nonzero product singles out the shorter
+sum up to sign. Its absolute height differs between the signs.
+
+\pg
+\section{The interval where a gap can be hidden}\label{narrow}
+
+Suppose $63<t\le67$. After removing the axis and the first two
+complete sequences the observed terms required through $H$, one
+per opposite pair, are
+\[
+\begin{split}
+ &7t+1,\quad7t+25,\quad7t+49,\quad8t+16,\quad7t+121,\\
+ &8t+64,\quad7t+169,\quad10t+16,\quad H .
+\end{split}
+\]
+They are strictly ordered. Additional occurrences at $H$ are
+permitted. All unassigned projected pairs have squared length at
+least $7t-35>6t$ in these scaled units.
+
+Let $A,B$ now denote \emph{lifts} of $a,b$ of heights $3,\beta$,
+where $\beta=\pm4$ and $A\cdot B\le0$. Put
+$p=a\cdot b$ in the projected metric and $k=2A\cdot B$.
+Then $2p=k-6\beta$ with $|2p|\le2t+35$. The plane is saturated
+by rounding. Its only other possible projected pairs are
+$a\pm b$. Indeed completing the square gives
+$6t-p^2/(3t)>16t/3$ on the second coefficient, and for
+that coefficient of magnitude one, a first coefficient of
+magnitude at least two costs at least $18t-4|p|>H$.
+
+Now $A+B$ has squared length $9t+25+k<H$. Try each available
+term for this value and compare all lifts of the two projected
+pairs. The first remaining value $m$ and the possibilities are
+\[
+\begin{array}{rrr}
+\toprule
+ \beta & k &m\\
+\midrule
+ -4&-2t-24&7t+25\\
+  4&-2t+24&7t+1\\
+  4&-2t&7t+49\\
+\bottomrule
+\end{array}
+\]
+Use vertical translations $12n$ for $|n|\le2$. The projected
+lower bound $7t-35$ and starting height of magnitude at most
+seven exclude all larger translations. The routine
+\texttt{first\_plane} in \prog{window} gives this table.
+In the third row the translate of $A+B$ by $n=-2$ has squared
+length $7t+265$. It reaches $H$ exactly at $t=67$, where this
+additional occurrence at $H$ is permitted.
+
+\pg
+\section{A small box for arbitrary real rivals}\label{box}
+
+Take a shortest lift $C$ outside the plane with squared length
+$m$, height $r_0\in[0,6]$ and projection $c$. Its next vertical
+neighbour is below $H$ and gives $24r_0$. At least one of
+$C\pm A$ has squared length at most $m+3t+9\le10t+58<H$.
+Assigning that length gives $g=2A\cdot C$.
+
+The projections $a,b,c$ are a basis. The rounding bound
+$(16t+49)/4<6t$ works as on page~\pageref{pgram}.
+Every off-plane projection has square at least $m-36$.
+The squared height $h_\perp^2$ of $c$ above the plane is at
+least $m-36-9t/4$ by rounding in the plane. Four times this
+exceeds $H$. Hence orient every visible off-plane pair with
+coefficient one on $c$.
+
+Complete the projected square of $xa+yb+c$ as
+\[
+ 3t\big(x+\delta+yp/(3t)\big)^2+M_y,\qquad
+ M_y=h_\perp^2+K(y+\eta)^2,\quad K=6t-p^2/(3t).
+\]
+Rounding $x$ gives $M_y\ge m-36-3t/4$ at each integer $y$.
+Also
+\[
+     H-h_\perp^2\le 21t/4+99 .
+\]
+For a tighter count of the rows use
+$H-\min_{y\in\Z}M_y\le15t/4+99<16t/3<K$.
+The third nearest integer to $-\eta$ costs at least $K$ more
+than the nearest. Thus at most two adjacent rows occur, one
+being zero, and $|y|\le1$.
+
+Since $3t\delta^2\le36+3t/4$, we have $|\delta|<2/3$.
+The completed parenthesis has absolute value less than $4/3$,
+and $|p|/(3t)<1/2$. Hence $|x|\le2$.
+Finally $|12n+r_0+3x+\beta y|^2\le H-m+36\le300$
+forces $|n|\le2$.
+
+\pg
+\section{Two rivals that appear at a single point}\label{spike}
+
+Write $\ell=2B\cdot C$. For the box just proved evaluate
+\[
+\begin{split}
+ &144n^2+(3t+9)x^2+(6t+16)y^2+m\\
+ &\hspace{1em}+24n(3x+\beta y+r_0)+kxy+gx+\ell y .
+\end{split}
+\]
+First use $y=0$. In every surviving case some required term
+remains. Assign its first value to each possible lift with
+$y=\pm1$ in turn. This fixes $\ell$. Test all 50 such lifts.
+
+All expressions are affine. Split at every comparison with a
+required value or with the ceiling, and at every sign constraint.
+Test each crossing separately and one sample in each open interval.
+Subtract one occurrence for each match and allow excess just at
+$H$. Starting with $(63,67)$ and the point $67$ gives six
+plane cases, 26 intermediate cases and six final cases.
+The latter combine into four formulas.
+\[
+\begin{array}{rrrrrr}
+\toprule
+ \beta&m&24r_0&k&g&\ell\\
+\midrule
+ 4&7t+1 &24 &24-2t&6-2t&8-2t\\
+ -4&7t+25&120 &-24-2t&30-2t&-40-2t\\
+ -4&7t+25&105-t&-24-2t&15-3t&23-t\\
+ -4&7t+25&105-t&-24-2t&15-3t&3t-23\\
+\bottomrule
+\end{array}
+\]
+The first two hold throughout and are the references with $c$
+reversed. The last two occur only at $t=129/2$. With the axis
+first, then $A,B,C$, their Grams multiplied by eight are
+\[
+ \m{1152&288&-384&162\\288&1620&-612&-714\\
+ -384&-612&3224&j\\162&-714&j&3812},\quad j=-166,\ 682 .
+\]
+Both are positive definite with different determinants from the
+target. Direct enumeration through scaled length $900$ gives
+agreement for 36 entries through $709$. Both miss the next
+pair at $1421/2$; their own next values are $1469/2$ and $1433/2$.
+Thus entry 37 is necessary and sufficient at this point. The
+special value comes from the wrong gap $t+39$ at the head $7t+25$
+in the last two rows. Its first neighbour $8t+64$ is a required
+term, and its second neighbour $6t+274$ is one only when it equals
+$10t+16$, that is, at $t=129/2$. This finishes the $P$ part of Theorem~\ref{small}.
+
+\pg
+\section{The reciprocal family at a cheap axis}\label{thinD}
+
+For $D$ we know $11[3]$ and $20[4]$. We may use all values
+strictly below
+\[
+       H_0=\min(36t+16,35t+73)
+\]
+and their full multiplicities. We first force $27[1]$.
+Its nearest gap must be $24,48$ or $120$. These are the only
+available values in $[0,144]$ relative to $27t+1$.
+If the gap is $24$, the formula on page~\pageref{steps}
+requires further offsets $265,337$ from $27t$. Neither belongs
+to the two $27$ sequences. Both are below the start of $35[1]$.
+They would have to be $5t+16,5t+64$, whose difference is
+wrong. A gap $48$ requires $241$, less than $5t+16$ and
+unavailable in the two $27$ sequences. Thus $120$ is forced.
+This comparison is tight at $t=45$, the end of the range in
+Theorem~\ref{small}.
+
+Remove $27[1]$. The only possible nearest gap from $27t+25$
+is now $24$, since $32t+16$ is more than $144$ later.
+Thus $27[5]$ is known too.
+
+Use projected units divided by $t$. The first two projected
+vectors $a,b$ have squares $11,20$ and generate a saturated
+plane by $31/4<11$. Every unassigned pair has square at least
+$32-20/t>31$. So the shorter of $a\pm b$, of square at most
+$31$, must be one of the $27$'s. Orient it as $a+b$, giving
+$a\cdot b=-2$. Only that pair has square $27$ in this plane.
+Choose $c$ from the other $27$. The rounding proof with
+$58/4<20$ gives a basis.
+
+The height character is now integral on the whole projected
+lattice because it is integral on the basis. This excludes a
+nonintegral false gap precisely where it could obstruct the
+next step.
+
+\pg
+\section{The last two products for the reciprocal family}\label{Dprod}
+
+At $32t+16$ the true gap is $48$. A different gap would be at
+least $3t-15>120$. Since every height is now integral the only
+option is $144$, requiring two neighbours at $32t+160$.
+There is at most one occurrence there. Indeed $35t+25$ and
+$36t+16$ are already larger, and this test is strictly below
+$H_0$. Hence $32[4]$ is forced.
+
+Orient $c$ so $v=a\cdot c\ge0$ and put $w=b\cdot c$.
+The remaining projected squares are at least $35-35/t$.
+Thus $v\le3$ by $c-a$, and $|w|\le6+35/(2t)<6.4$
+by $b\pm c$, whose odd heights exclude $32[4]$.
+The diagonal bound gives
+\[
+                 Q[x,y,z]\ge6x^2+11.6y^2+17.6z^2 .
+\]
+Through projected bound $38$ we have $|y|,|z|\le1$ and
+$|x|\le1$ if both are nonzero. For a mixed vector with
+$|x|=1$, the square is at least $58-4-6-12.8>32$.
+The two other coordinate planes leave only $c-a$ for $32$.
+So $v=3$. The charges of $a+b,c,c-a$ force the same two
+characters as on page~\pageref{pgram}. Again their values on
+the shorter sum distinguish the two signs.
+
+The plane supplies $a-b$ at $35$ of height $1$ or $5$.
+For $y=1$ the mixed possibilities are
+\[
+\begin{array}{r|rrr}
+ &x=-1&x=0&x=1\\\hline
+ z=-1&68-2w&47-2w&48-2w\\
+ z=1 &56+2w&47+2w&60+2w .
+\end{array}
+\]
+Here $a+b-c$ always has absolute height $4$. Its projected
+square exceeds that of $b-c$ by one, and both are new. Since
+$b-c$ has absolute height $1$ or $5$ and starts no earlier than
+$35t+1$, the first lift of $a+b-c$ exceeds $35t+25$.
+
+\pg
+\section{An extra pair instead of a missing pair}\label{thinDend}
+
+Remove the known sequence of $a-b$. Under $\chi_1$ this
+leaves $35t+25$ as the first requirement. Under $\chi_2$ it
+leaves $35t+1$. Only $b-c$ and $b+c$ are available for that
+term. Their absolute heights are respectively $5,3$ in the
+first case and $1,3$ in the second.
+
+Choosing $b-c$ gives $w=6$ and hence the reference. Choosing
+$b+c$ instead gives
+\[
+  \begin{array}{ll}
+   w=-6+8/t &\text{under }\chi_1,\\
+   w=-6-4/t &\text{under }\chi_2.
+  \end{array}
+\]
+The first choice misses $35t+49$, since the gap for height
+three is $72$. Under the second choice $b+c$ supplies
+$35t+1$ and then $35t+73$. In the reference the next unassigned
+term after $35t+1$ is $36t+16$, from $a+b-c$.
+
+This second false choice is a real rival. The projected Gram
+is strictly diagonally dominant. All sequences with $yz=0$
+are unchanged. The table on the preceding page shows that no
+other mixed term intervenes.
+\begin{itemize}
+\item For $45<t<57$ the rival misses the pair at $36t+16$.
+\item For $t>57$ it adds a pair at $35t+73$. This remains an
+extra pair if earlier sequences also contribute there.
+\item At $t=57$ the two values agree. Both lists include the
+old pair at $32t+256$. At $35t+121=36t+64$ the rival is short
+two pairs, from $35[1]$ and $36[4]$.
+\end{itemize}
+At $t=57$ the reference has two pairs at $2068=36t+16=27t+529$,
+and the rival replaces the missing one by its extra pair at
+$35t+73=2068$, so the counts at $2068$ agree.
+At $57$ the two lists agree through 58 entries. The sum on the
+next page gives $B_D(35t+121)=62$. Entry $59$ is decisive.
+This proves Theorem~\ref{small}.
+
+\pg
+\section{Counting at the left endpoints}\label{count}
+
+For a scaled cutoff $Y$ write $R_q=\sqrt{Y-qt}$ when $qt\le Y$.
+Use the corresponding row on page~\pageref{steps}. Then
+\[
+ \frac{B(Y)}{2}=
+ \left\lfloor\frac{\sqrt Y}{12}\right\rfloor+
+ \sum_{q[h],\,qt\le Y}
+ \left(1+
+  \left\lfloor\frac{R_q-h}{12}\right\rfloor+
+  \left\lfloor\frac{R_q+h}{12}\right\rfloor\right).
+\]
+The sum counts integers $j$ with $|12j+h|\le R_q$. All cutoffs
+in Theorem~\ref{small} lie in the range of the stated rows.
+
+For $P$ take $Y=10t+64$. The counts are nondecreasing in $t$.
+At $t=259$ the contributions of the axis and projected groups
+$3,6,7,8,10$ in opposite pairs are
+\[
+                        4,\ 7,\ 6,\ 10,\ 4,\ 2 .
+\]
+The height $29$ at $7$ has just entered, since
+$7\cdot259+29^2=2654=Y$. Immediately before this change
+$N=63$, and now $N=65$. The exceptional $37$ at $129/2$
+does not change this boundary.
+
+For $D$ and $45<t<57$ use $Y=36t+16$.
+The counts are bounded by those at $57$ at this same cutoff.
+Here $Y=2068$ and $B_D(Y)=56$. At $57$ itself $N=59$.
+For $t>57$ use $Y=35t+73$. The $36$ sequence does not
+contribute. The remaining counts are nondecreasing. At $t=69$
+the contributions from the axis and $11,20,27,32,35$ are
+\[
+                        4,\ 7,\ 6,\ 9,\ 3,\ 3 .
+\]
+Height $25$ at $27$ has just entered, giving $Y=2488$.
+Again the sharp number increases from $63$ to $65$.
+
+Thus failure at the left endpoint of $P$ is a deficit and at
+that of $D$ an excess. In both cases the 63-entry interval is
+open on the left.
+
+\pg
+\section{A finite proof on the middle intervals}\label{central}
+
+It remains to prove sufficiency on
+\[
+             P:\ [1/64,65],\qquad D:\ [1/45,237].
+\]
+The lower endpoint for $P$ overlaps the preceding proof.
+Use ordinary units again, and write $u$ for the free parameter.
+Every reference length has a label $a+bu$ with $a,b$ nonnegative
+integers, since the last weight varies by a single square.
+The sign rule preserves both coefficients.
+
+For each $u$, let $C$ be the 32nd value counting opposite pairs.
+Our 63 observations determine all lengths \emph{strictly below}
+$C$ including their multiplicities, since entries 1 to 62 form the
+first 31 pairs and contain every value below $C$. We may ignore the count
+at $C$ altogether. We show that this weaker test already suffices.
+In particular this certifies that no late equality can be missed
+because of an underestimated terminal multiplicity.
+
+\op{Input intervals} Split the parameter range by repeatedly
+doubling the left endpoint, stopping at the right endpoint.
+The value of $C$ on each part is bounded by its value at the
+right because each vector length is nondecreasing. Enumerate
+through this bound at the left, keeping all labels and vectors.
+Take all crossings of distinct labels inside the part. On the
+resulting open intervals keep the ordered labels below $C$,
+with their counts, and the label for $C$. Combine adjacent
+intervals when both ordered data and cutoff label agree.
+Only unused labels could have crossed, and the common endpoint
+then satisfies those same strict comparisons.
+
+Save all final endpoints for a separate scalar check. We will
+add other isolated parameter values to this set as necessary.
+
+\op{Real rivals} At any fixed interior point take successive
+shortest vectors outside the preceding real span. Their first
+length has fewer than twelve opposite pairs throughout the
+calculation. By Section 8 of~\cite{register} they form a basis,
+and the initial spans are saturated.
+
+\pg
+\section{What an open interval certifies}\label{intervals}
+
+Store a partial Gram with affine entries, the unconsumed labels
+and a closed subinterval of the input cell's closure. The closed
+ends are used for inequalities. The original cell itself is open.
+Keep twice the Gram so that all coefficients are integers.
+
+Let $d$ be the least unconsumed label for the next vector $v$,
+and $d_i$ an earlier basis length. Remove one copy of $d$.
+If $d+d_i\le C$ then
+\[
+    |\;2\langle v_i,v\rangle\;|=d+d_i-f
+\]
+for a remaining label $f$ or the ceiling $C$ itself.
+Try all choices with $f\le d+d_i$, testing both signs.
+The first product may be taken nonnegative by reversing $v$.
+Restrict the interval by each inequality. The case with
+$d+d_i>C$ is treated on the next page.
+
+\op{Testing a new value} Compare the affine length $q$ of a
+new vector to the original labels. An identical label strictly
+below $C$ consumes one occurrence, failing if exhausted.
+Otherwise the vector can cost less than $C$ only at a crossing
+with a remaining label. Save every such parameter for the
+scalar test. Elsewhere impose $q\ge C$. Save a singleton
+domain instead of continuing an interval of length zero.
+For speed, each partial product list can first be screened on
+vectors ending in $1$ with other coefficients in $\{-1,0,1\}$.
+The definitive check starts with the full multiplicities available
+before adding this column.
+
+\op{Completeness} Check positive definiteness at both endpoints
+for each extension reaching the ellipsoid test. Every such test
+succeeds in this calculation. Enumerate the new vectors, last
+coordinate positive, through the respective ceilings at the two
+ends. The union suffices, since $q-C$ is affine. This proves
+coverage even for a rival at an irrational parameter. No continuous
+choice of rival was assumed.
+
+\pg
+\section{When one product is out of reach}\label{mixed}
+
+The only missing-product case reached by \prog{compact} is the
+last product of a four-vector basis. Write $d_i$ for the four
+successive squared lengths, now with $d_4=d$. On the whole
+piece the program checks
+\[
+             d_3>d_1+d_2,\qquad C\le d_3+d_4 .
+\]
+Remove the new vectors with coefficient zero on $v_3$, using
+the same interval test. At least one unconsumed label remains on
+every surviving piece. Let $R<C$ be the first.
+
+Write $J=(d_1+d_2)/4$. The squared projections of $v_3,v_4$
+onto the first plane are at most $J$, by unbiased rounding.
+Projection of $v_4$ onto the first three directions costs at
+most $J+d_3/4$. A last coefficient of magnitude at least two
+would therefore cost at least
+$4d_4-4J-d_3>d_3+d_4$.
+
+Project $v_3,v_4$ off the first plane and call their squared
+lengths $\alpha,\beta$ and their product $\gamma$. By rounding
+in the plane after adding or subtracting $v_3$,
+\[
+ \alpha\ge d_3-J,\quad\beta\le d_4,\quad
+             2|\gamma|\le\alpha+\beta-d_4+J .
+\]
+With last coefficient one and third coefficient of magnitude
+$m\ge2$, the cost is at least
+\[
+ m^2\alpha+\beta-2m|\gamma|
+     \ge m(m-1)d_3+d_4-m^2J>d_3+d_4.
+\]
+For the last strict inequality use $J<d_3/4$.
+
+It follows that $R$ comes from $v_4\pm v_3+z$ with $z$ in
+the first plane lattice. The planar remainder has length at
+most $\sqrt J$ by minimality for this sign. Thus
+$\norm{z}\le3\sqrt J$. The code uses $G[z]\le16J$ for the
+plane Gram $G$. Each such $z$ and choice of sign fixes the last
+product from $R$, unless a competing translation beats it
+strictly at both ends. Test the entire extension as before.
+
+\pg
+\section{Checking every surviving basis}\label{verify}
+
+At rank four require an empty unused list. For each reference
+try columns of the prescribed diagonal lengths. The stored
+vectors have the right labels because no other label meets a
+used length inside this cell. Check all products and determinant
+$\pm1$. If a prospective map works only at one parameter, add
+that parameter to the scalar checks. A complete interval basis
+must have a map holding identically. The calculation verifies
+this and covers the cell by domains for each reference.
+
+At each saved parameter, scale to integers and repeat with
+constant labels. Test congruence directly, including whether
+the two references coincide. The program \prog{compact} gives
+the following counts. A row counts basis choices before removing
+equivalent copies. \emph{Rank four} counts visits at rank four,
+including those that leave an unused label and are discarded;
+\emph{Mapped} counts the complete bases among them. The mixed
+column counts visits to the missing-product test.
+\[
+\begin{array}{llrrrr}
+\toprule
+ &\text{Test}&\text{Domains}&\text{Rank four}&
+                 \text{Mapped}&\text{Mixed}\\
+\midrule
+ P&\text{Open}&327&690&654&0\\
+ P&\text{Scalar}&922&1{,}969&1{,}892&0\\
+ D&\text{Open}&504&1{,}011&1{,}010&224\\
+ D&\text{Scalar}&1{,}361&2{,}776&2{,}769&317\\
+\bottomrule
+\end{array}
+\]
+Every complete basis maps to a reference. In the scalar tests
+the signs agree up to isometry just at $1/2,1,3/2$ for $P$
+and $2,3,6$ for $D$. These are the parameters with two equal
+weights, where a coordinate transposition of Section~\ref{dual}
+exchanges the signs. No interval basis maps identically to
+both. If a further coincidence occurred in an open interval,
+a basis mapped to the first reference there would also map to
+the second at that point. The product tests would have saved
+the parameter. This proves the remaining claims of
+Theorem~\ref{thresholds}.
+
+The compact proof discards part of the last tie. The sharp
+formulas at the ends of the families required keeping that
+information. This explains why the procedures use different
+ceiling conventions.
+
+\pg
+\section{A different question without a scale}\label{unit}
+
+Suppose we are promised a list from one of the two families.
+The listener is no longer told the unit of measurement. Identify
+two complete lists if they differ by one positive multiplier.
+
+\begin{thm}\label{shape}
+The only different parameter labels with proportional complete
+lists are
+\[
+\begin{array}{rrr}
+\toprule
+ s&r&\text{Multiplier from }P\text{ to }D\\
+\midrule
+ 1/3&9&6\\
+ 3/4&4&4\\
+ 3&1&2\\
+\bottomrule
+\end{array}
+\]
+Up to this ambiguity, the sharp uniform depths for identifying
+the complete list among the indicated parameter labels are
+\[
+\begin{array}{lr}
+\toprule
+\text{Allowed labels}&\text{Depth}\\
+\midrule
+ P[1/64,65]\ \text{or}\ D[1/45,237]&17\\
+ P(1/259,87)\ \text{only}&33\\
+ D(1/69,333)\ \text{only}&37\\
+ P(1/259,87)\ \text{or}\ D(1/69,333)&37\\
+\bottomrule
+\end{array}
+\]
+Here brackets and parentheses applied to an interval denote
+the labels in that interval. Neither entire positive ray admits
+a uniform finite bound.
+\end{thm}
+
+Different labels may lie on the same ray; Section~\ref{last}
+treats that case too. The first row uses the closed endpoint
+$65$. The label $P(65)$ is the first of the constant horizontal
+piece in item 2 of Section~\ref{all17}: its first 17 entries are
+those of every $P(s)$ with $s>65$. So 17 suffices for $P[1/64,65]$
+and fails for every larger right endpoint. On $D$ the constant
+piece starts only at $r=245$.
+
+For example a listener who knows only the two middle ranges
+can recover the list even without its units from 17 observations.
+Theorem~\ref{thresholds} lets a rival be any flat four-torus.
+These are distinct inverse questions.
+
+We prove the stronger assertion on the next page describing
+every coincidence at depth 17 on the two full rays. The resulting
+check uses nine opposite pairs and a calculation of intersections
+of straight line segments.
+
+\pg
+\section{Every ambiguity at 17 entries}\label{all17}
+
+Divide the nine pair lengths by the first. At a fixed parameter
+this is exactly the information in 17 entries with unknown scale.
+Besides the three coincidences in Theorem~\ref{shape}, different
+labels agree precisely in the following cases.
+\begin{enumerate}
+\item Any two labels in the union of the two ranges
+\[
+              0<s\le1/3885,\qquad 0<r\le11/11655 .
+\]
+Here all nine pairs may be taken from the axis.
+\item Any two labels on the same ray with $s\ge65$ on $P$
+or $r\ge245$ on $D$. Here all nine pairs may be taken from
+the horizontal ternary lattice.
+\item One label on each ray with
+\[
+          r=11s/3,\qquad 1/3885\le s\le15/6292 .
+\]
+\end{enumerate}
+
+\op{Finding the segments} Before normalization, every length
+is affine in the parameter $u$ and has the form
+$q+(12j+h)^2 u$ from page~\pageref{project}. Include the
+axis separately. The ninth horizontal value bounds the intercept
+by $72$ or $272$ respectively. The ninth axial value bounds
+$|12j+h|$ by $108$. This gives a finite list even on the
+entire ray. A term can be dropped if nine retained terms have
+both coefficients no larger.
+
+Start at zero. Sort by value and break ties by increasing slope.
+The first nine terms remain correct until consecutive terms
+within these nine cross, or the ninth is overtaken by any later
+term. Continue from the first such event. At each knot the
+ordered list of values is continuous. The last piece extends
+to infinity. The check gives 122 pieces on each ray, the first
+and last constant after normalization.
+
+\pg
+\section{Intersecting the two paths}\label{segments}
+
+For an affine vector $f(u)$ of lengths, the normalized vector
+$f(u)/f_1(u)$ traverses the straight segment between the normalized
+endpoints. Indeed the interpolation weights before normalization
+are simply multiplied by the positive first entries and then
+renormalized. A nonconstant segment is traversed once.
+Use the constant limiting value at zero or infinity.
+
+For each two distinct pieces with normalized endpoints $x,x'$
+and $y,y'$ solve
+\[
+       x+\lambda(x'-x)=y+\mu(y'-y),\qquad
+                   0\le\lambda,\mu\le1 .
+\]
+Two independent scalar equations fix the solution, which must
+then satisfy the others. In rank one intersect the line with
+the four sides of the square. In rank zero check the constants.
+Thus the answer is empty, a point, a segment or a square.
+Here is the complete count in \prog{shape}.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Vertices of parameter solution}&0&1&2&4\\
+\midrule
+ \text{Pairs of pieces}&29{,}329&289&27&1\\
+\bottomrule
+\end{array}
+\]
+
+For every vertex invert the interpolation above. Discard a
+repeated parameter on the same ray. For a constant piece allow
+its whole range. Every remaining vertex gives one of the
+coincidences on the preceding pages.
+
+There are 21 shared segments between nonconstant pieces.
+Throughout these segments the first lengths are $144s,144r$.
+The normalized entries are affine in $1/s$ and $1/r$.
+Consequently the relation $r=11s/3$ at both ends holds
+throughout each meeting. The union of the 21 parameter intervals
+is the single interval in item 3. The other six segment solutions
+involve a constant piece. The square is the common axial list.
+This proves the assertion at depth 17, including all boundaries.
+
+\pg
+\section{Which agreements last?}\label{last}
+
+First consider the constant axial pieces and the 21 shared
+segments. The complete lists determine the parameter on each
+ray. Normalize by the axis, subtract its multiples and read the
+first remaining value. In units with the first square equal to
+$144$, this is $3/s+9$ or $11/r+9$. A meeting across rays
+therefore requires $r=11s/3$. The entire first projected
+sequence then agrees. Remove it. The next first values are
+$6/s+16$ and $20/r+16$, which differ.
+
+On a constant horizontal piece the minimum is fixed. Subtract
+all horizontal terms. The first outside value is $7+s$ or
+$27+r$, so different parameters on one such piece have different
+complete lists. The three remaining coincidences are genuine.
+For each row $(s,r,c)$ of Theorem~\ref{shape} the weights
+$c(1/2,1,3/2,s)$ are $(3,6,9,2)$, $(2,4,6,3)$ and $(1,2,3,6)$.
+The double transpositions $(12)(34)$, $(13)(24)$ and $(14)(23)$ of
+Section~\ref{dual}, with their signs, carry them to $(6,3,2,r)$
+and preserve each lattice, so $cP(s)$ and $D(r)$ are isometric for
+the same sign. No other $(s,r,c)$ makes $c(1/2,1,3/2,s)$ a
+permutation of $(6,3,2,r)$. Independently, \prog{shape} finds a
+unimodular basis change between $D(r)$ and $cP(s)$ for each sign
+by enumerating columns of the prescribed lengths. Use
+\texttt{--json} to print all six maps. Together with the sign rule
+this proves the complete-list classification.
+
+\op{Sharpness} On the middle intervals none of the extra
+17-entry coincidences is possible between distinct labels.
+At $r=200$ and $237$ the first eight pairs have the same
+values $68,80,116,164,176,180,180,224$. The next values are
+$227$ and $264$.
+
+In the larger 63-entry intervals, depth 17 leaves only the
+constant horizontal pieces and the three genuine coincidences.
+On $P$ there are 16 horizontal pairs through $94$.
+On $D$ there are 18 through $360$. The first outside value is
+strictly below that bound in each case. It therefore appears
+by pair 17 or 19 respectively, and the first length fixes the
+scale on the piece. The examples $s=84,85$ and $r=330,331$
+first disagree at entries 33 and 37. Finally, on either full
+ray arbitrarily many pairs can be horizontal before any outside
+term. This proves Theorem~\ref{shape}.
+
+\pg
+\section{Reproducing the calculations}\label{commands}
+
+Run the following in the directory containing the programs.
+Python 3.11 or later with its standard library suffices.
+The file \texttt{VERIFY.md} lists the expected output, and
+\texttt{check.py} runs these checks with those of the main paper.
+\begin{verbatim}
+python -I -B rays.py
+python -I -B rays.py --at P 2/129
+python -I -B rays.py --at D 1/57
+python -I -B window.py
+python -I -B compact.py
+python -I -B shape.py
+\end{verbatim}
+The two \texttt{--at} examples return sharp depths 37 and 59.
+This option takes the original positive rational parameter,
+before inversion. In the middle range it gives the sufficient
+bound and labels it as such. The first command checks the
+projection coordinates, the reference sequences and all four
+transitions against explicit false rivals. Use \prog{ends}
+for the proof of the expensive-direction formulas.
+
+\prog{window} generates the gap table and the interval calculation.
+\prog{compact} prints the number of cells, scalar cases and mapped
+bases. \prog{shape} compares the normalized paths. Each accepts
+\texttt{--json} for more detail.
+
+\op{Assistance and review} AI systems assisted with mathematical
+reasoning, programming, writing and internal checks. There is
+no independent human referee report.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane.
+\emph{Four-dimensional lattices with the same theta series}.
+Int. Math. Res. Not. 1992, no.~4, 93--96.
+\doi{10.1155/S1073792892000102}.
+\bibitem{full}
+bigjokker. \emph{Which lattices share a length spectrum?
+The Conway--Sloane family and the 105 pencil}. Version 1.0.0,
+2026. \doi{10.5281/zenodo.25635302}.
+\bibitem{register}
+bigjokker. \emph{Recognizing 2,356 spectra of flat four-tori}.
+Main paper in this archive, \texttt{paper.pdf}.
+\end{thebibliography}
+\end{document}

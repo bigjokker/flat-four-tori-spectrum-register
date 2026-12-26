@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the paper title and version. For the reciprocal families, also cite Sixty-three eigenvalues on two reciprocal families. For the register data, also cite the original deposit listed under references."
+title: "Recognizing 2,356 spectra of flat four-tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "For 2,356 fixed spectra the least uniform number of positive Laplace eigenvalues needed to identify the complete list within the register is 913. To determine all sources among arbitrary real flat four-tori the least uniform number is 24,371 without volume, or 24,345 with volume. The companion determines where 63 observations suffice on two reciprocal families and treats unknown scale. AI systems assisted in the work and internal review. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "inverse spectral geometry"
+  - "isospectral lattices"
+  - "positive definite quadratic forms"
+  - "theta series"
+preferred-citation:
+  type: unpublished
+  title: "Recognizing 2,356 spectra of flat four-tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"
+references:
+  - type: data
+    title: "Rank-four isospectral census: exact two-class fibres for 909 named spectra"
+    authors:
+      - name: "bigjokker"
+    version: "2026-12-11"
+    doi: "10.5281/zenodo.25095734"
+    notes: "Source of the ten unchanged register files in data/register_deltas/"
