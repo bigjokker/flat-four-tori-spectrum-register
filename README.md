@@ -1,5 +1,7 @@
 # Recognizing 2,356 spectra of flat four-tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661572.svg)](https://doi.org/10.5281/zenodo.25661572)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Read the main paper](paper.pdf) · [Read the companion](families.pdf) · [Verification](VERIFY.md) · [Sources](SOURCES.md) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
